@@ -105,6 +105,18 @@ public class PlayerControlInput : MonoBehaviour
         _inputActions.Disable();
         _moveInput = Vector2.zero;
     }
+
+    public void EnableMovement()
+    {
+        _moveAction.Enable();
+        _lookAction.Enable();
+    }
+
+    public void DisableMovement()
+    {
+        _moveAction.Disable();
+        _lookAction.Disable();
+    }
     #endregion
 
     #region Input Callbacks

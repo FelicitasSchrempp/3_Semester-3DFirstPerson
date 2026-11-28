@@ -58,5 +58,10 @@ public abstract class BaseInteractable : MonoBehaviour
         onUnhovered.Invoke();
     }
 
+    public virtual void SetInteractable(bool interactable)
+    {
+        canInteract = interactable;
+    }
+
     #endregion
 }

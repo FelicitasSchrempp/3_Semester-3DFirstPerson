@@ -1,8 +1,11 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class NumbersInput : MonoBehaviour
 {
+    public UnityEvent OnCorrentInput;
+    
     private TextMeshProUGUI _numbersDisplay;
 
     private string _fullInput;
@@ -51,5 +54,10 @@ public class NumbersInput : MonoBehaviour
     private void SetText()
     {
         _numbersDisplay.text = _fullInput;
+
+        if (_fullInput == correctInput)
+        {
+            OnCorrentInput?.Invoke();
+        }
     }
 }

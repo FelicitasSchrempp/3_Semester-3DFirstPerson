@@ -10,5 +10,4 @@ public class SelectButton : MonoBehaviour
         currentSelectable = newSelectable;
         currentSelectable.Select();
     }
-    
 }
