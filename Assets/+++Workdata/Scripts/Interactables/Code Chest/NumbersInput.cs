@@ -22,6 +22,10 @@ public class NumbersInput : MonoBehaviour
         {
             _fullInput = number;
         }
+        else if (_fullInput.Length - 1 >= 3)
+        {
+            return;
+        }
         else
         {
             _fullInput += number;

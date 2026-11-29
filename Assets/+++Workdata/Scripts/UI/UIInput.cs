@@ -21,7 +21,7 @@ public class UIInput : MonoBehaviour
     {
         _inputActions = new InputSystem_Actions();
         _escapeAction = _inputActions.UI.Escape;
-        _interactAction = _inputActions.UI.Interact;
+       // _interactAction = _inputActions.UI.Interact;
     }
 
     private void OnEnable()

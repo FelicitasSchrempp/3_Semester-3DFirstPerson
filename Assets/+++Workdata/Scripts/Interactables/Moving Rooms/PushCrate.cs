@@ -1,110 +1,114 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PushCrate : MonoBehaviour
 {
-   public enum Direction
-   {
-      Left,
-      Right,
-      Up,
-      Down
-   }
+   public Vector2 currentPosition;
+   private int _xPosition;
+   private int _yPosition;
 
-   [SerializeField] private Vector2 currentPosition;
-
-   public Direction direction;
-
-   public Vector2 moveDirection;
+   public Vector3 _UIPosition;
+   private float _UIPositionY;
    
-   private bool _canPush = true;
-
-   public float pushLength;
-
+   public RectTransform _rectTransform;
+   
    public CrateGrid _CrateGrid;
+   
+   private Animator _animator;
 
-   public void Push()
+   private void Awake()
    {
-    /*  switch (direction)
+      _rectTransform = gameObject.GetComponent<RectTransform>();
+      _UIPosition = _rectTransform.anchoredPosition;
+      
+      _animator = GetComponentInChildren<Animator>();
+   }
+
+   public void Push(Vector2 direction)
+   {
+      Debug.Log("pushed" + gameObject.name);
+      
+      _xPosition = (int)currentPosition.x;
+      _yPosition  = (int)currentPosition.y;
+
+      _UIPosition = _rectTransform.anchoredPosition;
+
+      if (direction == Vector2.up)
       {
-         case Direction.Left:
-            moveDirection = Vector2.right;
-            if (_CrateGrid.GetGrid(_CrateGrid.PosX + 1, _CrateGrid.PosY) == 1)
-            {
-               StartCoroutine(StopPush());
-
-               _CrateGrid.SetPositionX(_CrateGrid.PosX + 1);
-
-               PlayPush();
-            }
-            else
-            {
-               PlayStuck();
-            }
-
-            break;
-
-         case Direction.Right:
-            moveDirection = Vector2.left;
-            if (_CrateGrid.GetGrid(_CrateGrid.PosX - 1, _CrateGrid.PosY) == 1)
-            {
-               StartCoroutine(StopPush());
-
-               _CrateGrid.SetPositionX(_CrateGrid.PosX - 1);
-               
-               PlayPush();
-            }
-            else
-            {
-               PlayStuck();
-            }
-
-            break;
-
-         case Direction.Up:
-            moveDirection = Vector2.down;
-            if (_CrateGrid.GetGrid(_CrateGrid.PosX, _CrateGrid.PosY + 1) == 1)
-            {
-               StartCoroutine(StopPush());
-
-               _CrateGrid.SetPositionY(_CrateGrid.PosY + 1);
-               
-               PlayPush();
-            }
-            else
-            {
-               PlayStuck();
-            }
-
-            break;
-
-         case Direction.Down:
-            moveDirection = Vector2.up;
-            if (_CrateGrid.GetGrid(_CrateGrid.PosX, _CrateGrid.PosY - 1) == 1)
-            {
-               StartCoroutine(StopPush());
-
-               _CrateGrid.SetPositionY(_CrateGrid.PosY - 1);
-               
-               PlayPush();
-            }
-            else
-            {
-               PlayStuck();
-            }
-
-            break;
+         if (_CrateGrid.GetGrid(_xPosition, _yPosition - 1) == 0)
+         {
+            _UIPosition.y += 110f;
+            _rectTransform.anchoredPosition = _UIPosition;
+            currentPosition.y -= 1;
+            _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
+            _CrateGrid.ChangeGrid(_xPosition, _yPosition - 1, 1); // now occupied field
+         }
+         else
+         {
+            SetAnimation(10);
+         }
       }
-      */
+      else if (direction == Vector2.down)
+      {
+         if (_CrateGrid.GetGrid(_xPosition, _yPosition + 1) == 0)
+         {
+            _UIPosition.y -= 110f;
+            _rectTransform.anchoredPosition = _UIPosition;
+            currentPosition.y += 1;
+            _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
+            _CrateGrid.ChangeGrid(_xPosition, _yPosition + 1, 1); // now occupied field
+         }
+         else
+         {
+            SetAnimation(20);
+         }
+      }
+      else if (direction == Vector2.left)
+      {
+         if (_CrateGrid.GetGrid(_xPosition - 1, _yPosition) == 0)
+         {
+            _UIPosition.x -= 130f;
+            _rectTransform.anchoredPosition = _UIPosition;
+            currentPosition.x -= 1;
+            _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
+            _CrateGrid.ChangeGrid(_xPosition - 1, _yPosition, 1); // now occupied field
+         }
+         else
+         {
+            SetAnimation(30);
+         }
+      }
+      else if (direction == Vector2.right)
+      {
+         if (_CrateGrid.GetGrid(_xPosition + 1, _yPosition) == 0)
+         {
+            _UIPosition.x += 130f;
+            _rectTransform.anchoredPosition = _UIPosition;
+            currentPosition.x += 1;
+            _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
+            _CrateGrid.ChangeGrid(_xPosition + 1, _yPosition, 1); // now occupied field
+         }
+         else
+         {
+            SetAnimation(40);
+         }
+      }
+
+      StartCoroutine(WaitAFrame());
    }
    
-   
-
-   private IEnumerator StopPush()
+   private IEnumerator WaitAFrame()
    {
-      yield return new WaitForSeconds(pushLength);
-      _canPush = true;
+      yield return new WaitForEndOfFrame();
+      EventSystem.current.SetSelectedGameObject(this.gameObject);
+   }
+
+   private void SetAnimation(int id)
+   {
+      _animator.SetTrigger("ActionTrigger");
+      _animator.SetInteger("ActionID", id);
    }
 
    private void PlayPush()
