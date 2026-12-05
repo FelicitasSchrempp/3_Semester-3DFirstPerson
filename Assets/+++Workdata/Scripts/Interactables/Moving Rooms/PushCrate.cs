@@ -5,6 +5,11 @@ using UnityEngine.EventSystems;
 
 public class PushCrate : MonoBehaviour
 {
+   public GameObject room;
+   private GameObject _thisButton;
+   
+   public RoomManager roomManager;
+   
    public Vector2 currentPosition;
    private int _xPosition;
    private int _yPosition;
@@ -24,12 +29,12 @@ public class PushCrate : MonoBehaviour
       _UIPosition = _rectTransform.anchoredPosition;
       
       _animator = GetComponentInChildren<Animator>();
+
+      _thisButton = this.gameObject;
    }
 
    public void Push(Vector2 direction)
    {
-      Debug.Log("pushed" + gameObject.name);
-      
       _xPosition = (int)currentPosition.x;
       _yPosition  = (int)currentPosition.y;
 
@@ -96,6 +101,7 @@ public class PushCrate : MonoBehaviour
          }
       }
 
+      roomManager.Move(_thisButton);
       StartCoroutine(WaitAFrame());
    }
    
@@ -119,5 +125,20 @@ public class PushCrate : MonoBehaviour
    private void PlayStuck()
    {
       //RuntimeManager.PlayOneShot("event:/SFX/CrateStuck", transform.position);
+   }
+
+   public GameObject GetRoom()
+   {
+      return room;
+   }
+
+   public int GetXPosition()
+   {
+      return _xPosition;
+   }
+
+   public int GetYPosition()
+   {
+      return _yPosition;
    }
 }
