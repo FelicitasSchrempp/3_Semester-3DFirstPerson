@@ -12,32 +12,63 @@ public class RoomManager : MonoBehaviour
     private float _listY;
     private Vector3 _newPosition;
     
-    public List<Transform> positions = new List<Transform>();
+    public List<Vector3> positions = new List<Vector3>();
     public List<Vector2> gridIndexes = new List<Vector2>();
 
-    public GameObject lightBlue;
-    public GameObject yellow;
-    public GameObject orange;
-    public GameObject green;
-    public GameObject black;
-    public GameObject violet;
-    public GameObject red;
-    public GameObject blue;
+    public GameObject lightBlueRoom;
+    public GameObject yellowRoom;
+    public GameObject orangeRoom;
+    public GameObject greenRoom;
+    public GameObject blackRoom;
+    public GameObject violetRoom;
+    public GameObject redRoom;
+    public GameObject blueRoom;
     public GameObject fakeRoom;
+
+    private Vector3 lightBlue;
+    private Vector3 yellow;
+    private Vector3 orange;
+    private Vector3 green;
+    private Vector3 black;
+    private Vector3 violet;
+    private Vector3 red;
+    private Vector3 blue;
+    private Vector3 fake;
+
+    private bool _movingRoom = false;
+    private float speed  = 3;
 
     private void Awake()
     {
-        positions[0] = lightBlue.transform;
-        positions[1] = black.transform;
-        positions[2] = violet.transform;
-        positions[3] = orange.transform;
-        positions[4] = fakeRoom.transform;
-        positions[5] = yellow.transform;
-        positions[6] = green.transform;
-        positions[7] = red.transform;
-        positions[8] = blue.transform;
+        lightBlue = lightBlueRoom.transform.position;
+        black = blackRoom.transform.position;
+        violet = violetRoom.transform.position;
+        orange = orangeRoom.transform.position;
+        fake = fakeRoom.transform.position;
+        yellow = yellowRoom.transform.position;
+        green = greenRoom.transform.position;
+        red = redRoom.transform.position;
+        blue = blueRoom.transform.position;
         
-        fakeRoom.SetActive(false);
+        positions[0] = lightBlue;
+        positions[1] = black;
+        positions[2] = violet;
+        positions[3] = orange;
+        positions[4] = fake;
+        positions[5] = yellow;
+        positions[6] = green;
+        positions[7] = red;
+        positions[8] = blue;
+        
+        Destroy(fakeRoom);
+    }
+
+    private void Update()
+    {
+        if (_movingRoom)
+        {
+            _currentRoom.transform.position = Vector3.MoveTowards(_currentRoom.transform.position, _newPosition, Time.deltaTime * speed);
+        }
     }
 
     public void Move(GameObject button)
@@ -48,16 +79,18 @@ public class RoomManager : MonoBehaviour
         _currentXPosition = _currentPushCrate.GetXPosition();
         _currentYPosition = _currentPushCrate.GetYPosition();
 
-        for (int i = 0; i >= 8; i++)
+        for (int i = 0; i <= gridIndexes.Count - 1; i++)
         {
             _listX = gridIndexes[i].x;
             _listY = gridIndexes[i].y;
-
+            
             if (_listX == _currentXPosition && _listY == _currentYPosition)
             {
-                _newPosition = positions[i].position;
+                _newPosition = positions[i];
                 
-                _currentRoom.transform.position = _newPosition;
+                _movingRoom = true;
+                //_currentRoom.transform.position = _newPosition;
+                break;
             }
         }
     }

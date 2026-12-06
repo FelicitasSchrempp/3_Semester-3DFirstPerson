@@ -7,7 +7,7 @@ public static class JsonManager
     public static void SaveToPlayerPref<T>(string playerPrefKey, T data)
     {
         string json = JsonUtility.ToJson(data);
-        Debug.Log(json);
+        //Debug.Log(json);
         PlayerPrefs.SetString(playerPrefKey, json);
         PlayerPrefs.Save();
     }

@@ -134,11 +134,11 @@ public class PushCrate : MonoBehaviour
 
    public int GetXPosition()
    {
-      return _xPosition;
+      return (int)currentPosition.x;
    }
 
    public int GetYPosition()
    {
-      return _yPosition;
+      return (int)currentPosition.y;
    }
 }
