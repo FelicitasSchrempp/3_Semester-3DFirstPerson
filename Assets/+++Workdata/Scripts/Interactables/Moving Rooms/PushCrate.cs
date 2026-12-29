@@ -2,11 +2,15 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class PushCrate : MonoBehaviour
 {
+   public static Action<bool> OnMove;
+   
    public GameObject room;
    private GameObject _thisButton;
+   private Button _thisButtonComponent;
    
    public RoomManager roomManager;
    
@@ -31,6 +35,17 @@ public class PushCrate : MonoBehaviour
       _animator = GetComponentInChildren<Animator>();
 
       _thisButton = this.gameObject;
+      _thisButtonComponent = GetComponent<Button>();
+   }
+
+   private void OnEnable()
+   {
+      OnMove += SetInteractable;
+   }
+
+   private void OnDisable()
+   {
+      OnMove -= SetInteractable;
    }
 
    public void Push(Vector2 direction)
@@ -140,5 +155,10 @@ public class PushCrate : MonoBehaviour
    public int GetYPosition()
    {
       return (int)currentPosition.y;
+   }
+
+   private void SetInteractable(bool value)
+   {
+      _thisButtonComponent.interactable = value;
    }
 }

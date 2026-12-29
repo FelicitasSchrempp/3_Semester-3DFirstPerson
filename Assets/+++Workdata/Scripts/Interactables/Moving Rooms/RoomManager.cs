@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -87,11 +88,19 @@ public class RoomManager : MonoBehaviour
             if (_listX == _currentXPosition && _listY == _currentYPosition)
             {
                 _newPosition = positions[i];
-                
-                _movingRoom = true;
+
+                StartCoroutine(WaitToMove());
                 //_currentRoom.transform.position = _newPosition;
                 break;
             }
         }
+    }
+
+    private IEnumerator WaitToMove()
+    {
+        PushCrate.OnMove?.Invoke(false);
+        yield return new WaitForSeconds(1f);
+        _movingRoom = true;
+        PushCrate.OnMove?.Invoke(true);
     }
 }
