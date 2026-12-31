@@ -59,7 +59,7 @@ public class PushCrate : MonoBehaviour
       {
          if (_CrateGrid.GetGrid(_xPosition, _yPosition - 1) == 0)
          {
-            _UIPosition.y += 110f;
+            _UIPosition.y += 320f;
             _rectTransform.anchoredPosition = _UIPosition;
             currentPosition.y -= 1;
             _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
@@ -74,7 +74,7 @@ public class PushCrate : MonoBehaviour
       {
          if (_CrateGrid.GetGrid(_xPosition, _yPosition + 1) == 0)
          {
-            _UIPosition.y -= 110f;
+            _UIPosition.y -= 320f;
             _rectTransform.anchoredPosition = _UIPosition;
             currentPosition.y += 1;
             _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
@@ -89,7 +89,7 @@ public class PushCrate : MonoBehaviour
       {
          if (_CrateGrid.GetGrid(_xPosition - 1, _yPosition) == 0)
          {
-            _UIPosition.x -= 130f;
+            _UIPosition.x -= 340f;
             _rectTransform.anchoredPosition = _UIPosition;
             currentPosition.x -= 1;
             _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
@@ -104,7 +104,7 @@ public class PushCrate : MonoBehaviour
       {
          if (_CrateGrid.GetGrid(_xPosition + 1, _yPosition) == 0)
          {
-            _UIPosition.x += 130f;
+            _UIPosition.x += 340f;
             _rectTransform.anchoredPosition = _UIPosition;
             currentPosition.x += 1;
             _CrateGrid.ChangeGrid(_xPosition, _yPosition, 0); // now empty field
